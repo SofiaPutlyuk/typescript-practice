@@ -1,0 +1,11 @@
+  {
+  "compilerOptions": {
+    "module": "commonjs",
+    "outDir": "javascript",
+    "noImplicitAny": true,
+    "removeComments": true,
+    "preserveConstEnums": true,
+    "sourceMap": true
+  },
+  "include": ["*.ts"]
+}

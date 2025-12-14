@@ -5,11 +5,11 @@ type User = {
     name:string,
     year:number
 }
-const user : User = {
-    id:1,
-    name:"Sophia",
-    year:15
-}
+// const user : User = {
+//     id:1,
+//     name:"Sophia",
+//     year:15
+// }
 type Language = "english"
 // type Settings = "light" | "dark" | "grey"
 //Правило хорошого тону: виносимо типізацію на верх файлу або окремий файл та імпортуємо з нього 
@@ -41,3 +41,42 @@ enum Settings {
 
 }
 const button3 : Settings = Settings.dark
+//13.12.25
+//Типізаця функцій
+//Функції можемо типізувати параметри та значення функцій
+//У функції можемо типізувати функції які повертаються з return
+//У функції можемо типізувати які повертаються з return для цього , після параметрів : і пишемо який тип має повернути функція
+// function msg(a:number,b:number): string{
+//  return `Сума чисел : ${a + b}`
+// }
+// msg(3, 4)
+// msg(1, 2)
+//Що коли функція нічого не повертає. Тоді вказуємо void
+function msg(a:number,b:number): void{
+  console.log(`Сума чисел : ${a + b}`)
+}
+msg(3, 4)
+msg(1, 2)
+//Якщо функція повертає складний тип даних , то можемо під нього зробити окремий тип
+type UserType = {
+  name:string,
+  age:number ,
+  isLogged:boolean
+}
+// const createFunction = (user:UserType) => {
+// console.log(user)
+// }
+// const user : UserType = {
+//   name:"Sophia",
+//   age:12,
+//   isLogged:false
+// }
+// createFunction(user)
+const logins:string[] = ["cat" , "meow" , "dog"]
+ function isUser(login:string):void  {
+  if(logins.includes(login)){
+   console.log(`Користувач знайдений ${login}`)
+  } else {
+    console.log(`Користувача не знайдено ${login}`)
+  }
+}

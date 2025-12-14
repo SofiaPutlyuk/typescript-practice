@@ -15,13 +15,42 @@ function msg(a, b) {
 }
 msg(3, 4);
 msg(1, 2);
-var logins = ["cat", "meow", "dog"];
-function isUser(login) {
-    if (logins.includes(login)) {
-        console.log("\u041A\u043E\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u0438\u0439 ".concat(login));
+var user = [
+    { name: "Alex", age: 16 },
+    { name: "Viki", age: 21 },
+    { name: "John", age: 20 }
+];
+var isUserEighteen = function () {
+    var userArray = user.filter(function (u) { return u.age > 18; });
+    console.log(userArray);
+};
+isUserEighteen();
+var tweets = [
+    { id: '000', likes: 5, tags: ['js', 'nodejs'] },
+    { id: '001', likes: 2, tags: ['html', 'css'] },
+    { id: '002', likes: 17, tags: ['html', 'js', 'nodejs'] },
+    { id: '003', likes: 8, tags: ['css', 'react'] },
+    { id: '004', likes: 0, tags: ['js', 'nodejs', 'react'] },
+];
+var tagStats = {};
+var events = [
+    { name: "Event 1", date: "10/02/2023" },
+    { name: "Event 2", date: "12/03/2023" },
+    { name: "Event 3", date: "01/01/2023" },
+    { name: "Event 4", date: "01/02/2023" },
+    { name: "Event 5", date: "03/03/2023" }
+];
+var newPassword = prompt("Введіть пароль");
+var cabinet = {
+    name: "Vika",
+    age: 12,
+    login: "vika1234",
+    password: "12345",
+    changePassword: function (newPassword) {
+        this.password = newPassword;
+        return this.password;
     }
-    else {
-        console.log("\u041A\u043E\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0430 \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E ".concat(login));
-    }
-}
+};
+cabinet.changePassword(newPassword);
+console.log(cabinet.password);
 //# sourceMappingURL=practice.js.map

@@ -82,20 +82,20 @@ type UserType = {
 // }
 
 //14.12.25
-type User = {
-  name: string,
-  age: number
-}
-const user: User[] = [
-  { name: "Alex", age: 16 },
-  { name: "Viki", age: 21 },
-  { name: "John", age: 20 }
-]
-const isUserEighteen = () => {
-  const userArray: User[] = user.filter(u => u.age > 18)
-  console.log(userArray)
-}
-isUserEighteen()
+// type User = {
+//   name: string,
+//   age: number
+// }
+// const user: User[] = [
+//   { name: "Alex", age: 16 },
+//   { name: "Viki", age: 21 },
+//   { name: "John", age: 20 }
+// ]
+// const isUserEighteen = () => {
+//   const userArray: User[] = user.filter(u => u.age > 18)
+//   console.log(userArray)
+// }
+// isUserEighteen()
 //Зробити статистику всіх тегів. Назву тега потрібно зробити ключем, значення якого буде кількістьповторень тегів в масиві. Якщо властивість з ключем tag є, збільшуємо його значення на 1 якщо властивості немає с таким ключем що в tag, створити і записати 1
 const tweets = [
   { id: '000', likes: 5, tags: ['js', 'nodejs'] },
@@ -149,29 +149,167 @@ const events: Events[] = [
 // console.log(events)
 //Типізація методу об'єкта
 
-type Cabinet = {
-  name: string,
-  age: number,
-  login: string,
-  password: string,
-  changePassword: (newPassword: string) => string
+// type Cabinet = {
+//   name: string,
+//   age: number,
+//   login: string,
+//   password: string,
+//   changePassword: (newPassword: string) => string
+// }
+
+
+
+
+// const newPassword: string = prompt("Введіть пароль")
+// const cabinet = {
+//   name: "Vika",
+//   age: 12,
+//   login: "vika1234",
+//   password: "12345",
+//   changePassword(newPassword:string) {
+//     this.password = newPassword
+//     return this.password
+//   }
+// }
+// cabinet.changePassword(newPassword)
+// console.log(cabinet.password)
+
+
+
+
+
+//Індиксовані властивості 
+//Індексовані властивості (index properties) використовують для різних даних(об'єктів), в яких однакі типи , але різні значення ключів, проте в цих об'єктів однакові типи
+//Бачимо що є дубляж типів , однакова схема типізації
+// type Teacher = {
+//   name:string,
+//   group:string,
+//   course:string,
+//   students:number,
+//   isActive:boolean
+// }
+// type Student = {
+//   name:string,
+//   group:string,
+//   course:string,
+//   average:number,
+//   isActive:boolean
+// }
+// const teacher: Teacher = {
+//   name:"Tetyana",
+//   group:"FE22",
+//   course:"FrontEnd",
+//   students:7,
+//   isActive:true
+// }
+// const student: Student = {
+//   name:"Sophia",
+//   group:"FE22",
+//   course:"FrontEnd",
+//   average:10,
+//   isActive:true
+// }
+//Пригадаємо , що таке обчислювальні властивості
+//Скорочені властивості
+const userName = "Sophia"
+const userAge = 16
+// const user = {
+//   userName:userName,
+//   userAge:16
+// }
+
+
+// const user = {
+//   userName,
+//   userAge
+// }
+//Пригадаємо , що таке обчислювальні властивості
+// const name = "userName";
+// const user = {
+//   [name]:userName,
+//   userAge:16
+// }
+
+
+
+//можемо зробити універсальний тип з динамічними ключами та значеннями 
+type Person = {
+  [key:string]:string
+}
+const teacher: Person = {
+  name:"Tetyana",
+  group:"FE22",
+  course:"FrontEnd",
+  // students:7,
+  // isActive:true
+}
+const student: Person = {
+  name:"Sophia",
+  group:"FE22",
+  course:"FrontEnd",
+  // average:10,
+  // isActive:true
 }
 
-
-
-
-const newPassword: string = prompt("Введіть пароль")
-const cabinet = {
-  name: "Vika",
-  age: 12,
-  login: "vika1234",
-  password: "12345",
-  changePassword(newPassword) {
-    this.password = newPassword
-    return this.password
-  }
-}
-cabinet.changePassword(newPassword)
-console.log(cabinet.password)
-
-
+//Динамічний тип застосовуємо , якщо не знаємо скільки буде ключів і з якими значеннями ,але типи даних в них будуть однакові
+// type frontEndType = {
+//   markUp:string,
+//   programming:string,
+//   frameworks:string
+// }
+// type pythonType = {
+// frontEnd:string,
+// backend:string
+// }
+// type designType = {
+// webDesign:string,
+// graphDesign:string,
+// motionDesign:string
+// }
+// const frontEnd = {
+// markUp:"HTML",
+// programming:"JS",
+// frameworks:"React , Vue , Angular"
+// }
+// const python = {
+//   frontEnd:"Flask , Djanko",
+//   backend:"aiogram , pillow"
+// }
+// const design = {
+//   webDesign:"Figma , UI , UX , Affinity",
+//   grapDesign:"PhotoShop",
+//   motionDesign:"Premier Pro"
+// }
+//Ми створили під кожний курс свій тип , бачимо що типізація схеми повторюється, тому можемо об'єднати в один шаблон як динамічний параметр
+// type courseType = {
+//   [key:string]:string
+// }
+// const frontEnd: courseType = {
+// markUp:"HTML",
+// programming:"JS",
+// frameworks:"React , Vue , Angular"
+// }
+// const python: courseType = {
+//   frontEnd:"Flask , Djanko",
+//   backend:"aiogram , pillow"
+// }
+// const design: courseType = {
+//   webDesign:"Figma , UI , UX , Affinity",
+//   grapDesign:"PhotoShop",
+//   motionDesign:"Premier Pro"
+// }
+// console.log(frontEnd.programming)
+//Зробити динамічну типізація розкладу уроків; створити 
+// тип для об'єкта, де ключ є рядок, а значення - або рядок, 
+// або число; створити декілька об'єктів такого типу та типізувати їх.
+// type lessonType = {
+//   [key:string]:string | number
+// }
+// const gradeOne: lessonType = {
+//   math:1, 
+//   english:"Articles"
+// }
+// const gradeFive: lessonType = {
+//   geografia:"The Earth",
+//   pe:3
+// }

@@ -15,16 +15,6 @@ function msg(a, b) {
 }
 msg(3, 4);
 msg(1, 2);
-var user = [
-    { name: "Alex", age: 16 },
-    { name: "Viki", age: 21 },
-    { name: "John", age: 20 }
-];
-var isUserEighteen = function () {
-    var userArray = user.filter(function (u) { return u.age > 18; });
-    console.log(userArray);
-};
-isUserEighteen();
 var tweets = [
     { id: '000', likes: 5, tags: ['js', 'nodejs'] },
     { id: '001', likes: 2, tags: ['html', 'css'] },
@@ -40,17 +30,16 @@ var events = [
     { name: "Event 4", date: "01/02/2023" },
     { name: "Event 5", date: "03/03/2023" }
 ];
-var newPassword = prompt("Введіть пароль");
-var cabinet = {
-    name: "Vika",
-    age: 12,
-    login: "vika1234",
-    password: "12345",
-    changePassword: function (newPassword) {
-        this.password = newPassword;
-        return this.password;
-    }
+var userName = "Sophia";
+var userAge = 16;
+var teacher = {
+    name: "Tetyana",
+    group: "FE22",
+    course: "FrontEnd",
 };
-cabinet.changePassword(newPassword);
-console.log(cabinet.password);
+var student = {
+    name: "Sophia",
+    group: "FE22",
+    course: "FrontEnd",
+};
 //# sourceMappingURL=practice.js.map

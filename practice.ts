@@ -234,19 +234,19 @@ const userAge = 16
 
 //можемо зробити універсальний тип з динамічними ключами та значеннями 
 type Person = {
-  [key:string]:string
+  [key: string]: string
 }
 const teacher: Person = {
-  name:"Tetyana",
-  group:"FE22",
-  course:"FrontEnd",
+  name: "Tetyana",
+  group: "FE22",
+  course: "FrontEnd",
   // students:7,
   // isActive:true
 }
 const student: Person = {
-  name:"Sophia",
-  group:"FE22",
-  course:"FrontEnd",
+  name: "Sophia",
+  group: "FE22",
+  course: "FrontEnd",
   // average:10,
   // isActive:true
 }
@@ -313,3 +313,69 @@ const student: Person = {
 //   geografia:"The Earth",
 //   pe:3
 // }
+
+//21.12.25
+//Generics
+//Generics забезпечують типізації функціїї або ж класу , неприв'язуючись до аргументу які передаємо при виклику функції чи класу
+//Generics - це змінна , тобто динамічний тип даних , для неї використовуємо <>
+// function makeMessage(userName:string , message:string){
+// let msg: string = `${userName} : ${message}`
+// return msg;
+// }
+// console.log(makeMessage("Sophia" ,"TypeScript" ))
+
+// function createMessage(num1:number | string , num2:number | string):string{
+//    const msg = `We got ${num1} and ${num2}`
+//    return msg
+// }
+// console.log(createMessage(1 ,2 ))
+// console.log(createMessage("1" ,"2"))
+//Generics є альтернативою в ситуаціях коли ми виклику функції хочемо передавати різні типи даних.Тоді саме при виклику функції
+
+// function createMessage<NumberOne , NumberTwo>(num1:NumberOne , num2:NumberTwo):string{
+//    const msg = `We got ${num1} and ${num2}`
+//    return msg
+// }
+// console.log(createMessage<number, number>(1 ,2))
+// console.log(createMessage<string, string>("1" ,"2"))
+
+
+//створимо функцію, яка буде приймати масив будь якого типу, додає до кожного елемента 
+// масива step та вертає оновлений масив
+// function AddOneToArray<T extends number>(arr:T[]){
+//   //extends - дозволяє уточити масив чого ми збираємося отримати , виступає замість if , робимо додаткову валідацію аргументів при роботі з складними типами
+//   //Якщо переданий аргумент відповідатиме умові extends , тоді цей аргумент буде вважатися валідним
+// for (let i: number = 0; i < arr.length; i++){
+//   arr[i] = (arr[i] + 1) as T
+// }
+// return arr
+// }
+// console.log(AddOneToArray([1,2,3]))
+// type User = {
+//   login: string,
+//   password: string | number
+// }
+//   const userDb = [
+//     {
+//       login:"login1",
+//       password:"password1"
+//     }
+//   ]
+// function isLoginAndPassCorrect<UserData extends User>(userData: UserData): boolean {
+// return userDb.some(user => user.login === userData.login && user.password == userData.password)
+// }
+// console.log(isLoginAndPassCorrect({
+//   login: "login1",
+//   password: "password1"
+// }))
+// console.log(isLoginAndPassCorrect({
+//   login: "login2",
+//   password: "password2"
+// }))
+//Напишіть функцію, яка отримує масив об'єктів і повертає масив імен з тих об'єктів, які мають вік більше 18 років.
+// const people = [
+//   { name: 'John', age: 32, occupation: 'programmer' },
+//   { name: 'Jane', age: 26, occupation: 'teacher' },
+//   { name: 'Mike', age: 42, occupation: 'engineer' },
+//   { name: 'Emily', age: 17, occupation: 'designer' }
+// ];
